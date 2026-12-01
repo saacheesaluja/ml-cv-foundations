@@ -1,0 +1,44 @@
+{
+  "seed": 42,
+  "torch_version": "2.15.0+cu132",
+  "torchvision_version": "0.29.2+cu132",
+  "device": "cuda",
+  "dataset": "CIFAR-10 test split",
+  "test_count": 10000,
+  "image_size": 224,
+  "normalization_mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "normalization_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "checkpoint_name": "resnet18_cifar10.pth",
+  "quantization_error": null,
+  "variants": [
+    {
+      "variant": "FP32 PyTorch baseline",
+      "accuracy": 0.8048,
+      "loss": 0.5639176615715027,
+      "state_dict_MB": 42.73133373260498,
+      "latency_ms_per_image": 0.7691470859381155
+    },
+    {
+      "variant": "INT8 FX static quantization",
+      "accuracy": 0.7899,
+      "loss": 0.609865212059021,
+      "state_dict_MB": 10.788853645324707,
+      "latency_ms_per_image": 32.965205937498965
+    },
+    {
+      "variant": "FP32 with 30% unstructured pruning",
+      "accuracy": 0.7991,
+      "loss": 0.5841853198051452,
+      "state_dict_MB": 42.73182201385498,
+      "latency_ms_per_image": 0.7648284765640057
+    }
+  ]
+}
